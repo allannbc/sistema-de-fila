@@ -107,6 +107,26 @@ def ver_fila(request):
     return ok({"total": len(dados), "proxima": dados[0] if dados else None, "dados": dados})
 
 
+def ver_painel(request):
+    """Dados da TV e do painel: senha atual, próxima, fila, últimas chamadas e espera média."""
+    limite = request.GET.get("limite", "10")
+    if not limite.isdigit() or not 1 <= int(limite) <= 200:
+        validators.levantar({"limite": "Use um inteiro de 1 a 200."})
+    p = services.painel(limite_fila=int(limite))
+    j = lambda s: s.para_json() if s else None
+    return ok({
+        "atual": j(p["atual"]),
+        "proxima": j(p["proxima"]),
+        "fila": [s.para_json() for s in p["fila"]],
+        "total": p["total"],
+        "preferenciais": p["preferenciais"],
+        "normais": p["normais"],
+        "ultimasChamadas": [s.para_json() for s in p["ultimas_chamadas"]],
+        "esperaMediaMs": p["espera_media_ms"],
+        "atualizadoEm": p["atualizado_em"],
+    })
+
+
 def chamar_proxima(request):
     senha = services.chamar_proxima()
     if senha is None:

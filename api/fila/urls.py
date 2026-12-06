@@ -12,6 +12,7 @@ urlpatterns = [
 
     # Fila e atendimento
     re_path(r"^fila/?$", rota(GET=views.ver_fila)),
+    re_path(r"^painel/?$", rota(GET=views.ver_painel)),
     re_path(r"^atendimentos/?$", rota(POST=views.chamar_proxima)),
 
     # Relatório (histórico diário)

@@ -87,6 +87,12 @@ def obter_senha(pk):
 
 
 @_protege
+def ultimas_atendidas(limite):
+    qs = m.Senha.objects.select_related("dia").filter(atendida=True).order_by("-atendida_em", "-id")[:limite]
+    return [_senha(o) for o in qs]
+
+
+@_protege
 def senhas_pendentes():
     qs = m.Senha.objects.select_related("dia").filter(atendida=False).order_by("id")
     return [_senha(o) for o in qs]

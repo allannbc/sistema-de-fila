@@ -1,0 +1,957 @@
+/* Telas portadas das etapas 1–5 (quiosque, painel, TV e relatórios) — etapa 08.
+   Tokens extras + regras copiadas de public.css e admin.css, sem alterar o visual original. */
+:root {
+  --fs-xs: 0.8125rem; --fs-sm: 0.9375rem; --fs-base: 1rem; --fs-md: 1.125rem; --fs-lg: 1.375rem;
+  --fs-xl: clamp(1.6rem, 1.3rem + 1.1vw, 2.1rem); --fs-2xl: clamp(2.1rem, 1.5rem + 2.4vw, 3.25rem);
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 24px; --space-6: 32px; --space-7: 48px; --space-8: 64px;
+  --radius-lg: 18px;
+}
+.btn--lg { padding: var(--space-4) var(--space-6); font-size: var(--fs-md); }
+.ticket-code, time { font-variant-numeric: tabular-nums; }
+.feedback { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-3); padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-sm); border-left: 4px solid var(--color-border); background: var(--color-bg); margin-top: var(--space-4); }
+.feedback--loading { border-left-color: var(--color-focus); background: #eaf2fb; }
+.feedback--success { border-left-color: var(--color-normal); background: var(--color-normal-tint); }
+.feedback--error { border-left-color: #b3261e; background: #fdecea; color: #7a1812; }
+.feedback .btn { margin-left: auto; }
+.painel-atendente, .relatorios { display: flex; flex-direction: column; gap: var(--space-5); }
+.painel-atendente .card + .card, .relatorios .card + .card { margin-top: 0; }
+.tv-aviso-conexao { color: var(--color-danger-dark); font-weight: 600; font-size: var(--fs-sm); }
+.kiosk-form fieldset { border: 0; padding: 0; display: grid; gap: var(--space-5); }
+.kiosk-form legend { font-family: var(--font-display); font-size: var(--fs-md); font-weight: 600; margin-bottom: var(--space-3); }
+.kiosk-form .campo input { text-align: center; }
+.public-container .card + .card { margin-top: 0; }
+body.theme-public { min-height: 100vh; }
+
+/* =========================================================================
+   PUBLIC.CSS
+   Sistema de Fila — QueueSmart
+   Usado por: quiosque-cliente.html e tv-monitoramento.html
+   (telas voltadas ao público: precisam ser simples, calmas e legíveis
+   à distância ou em um toque rápido — por isso tipografia maior,
+   menos elementos por tela e alto contraste)
+
+   Breakpoints usados neste arquivo:
+   - até 599px    → base (smartphone)
+   - min 600px    → tablet
+   - min 1024px   → desktop / TV
+
+   Índice:
+   1. Base da página pública
+   2. Quiosque — cabeçalho e senha chamada
+   3. Quiosque — formulário de emissão
+   4. TV — cabeçalho com relógio
+   5. TV — painel "chamando agora"
+   6. TV — grade inferior (fila, tempo médio, avisos)
+   ========================================================================= */
+
+/* -------------------------------------------------------------------- */
+/* 1. BASE DA PÁGINA PÚBLICA                                             */
+/* -------------------------------------------------------------------- */
+body.theme-public {
+  background: linear-gradient(180deg, var(--color-brand-tint) 0%, var(--color-bg) 320px);
+  min-height: 100vh;
+}
+
+.public-container {
+  width: 100%;
+  max-width: 960px;
+  margin-inline: auto;
+  padding: var(--space-5) var(--space-4) var(--space-7);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+@media (min-width: 600px) {
+  .public-container {
+    padding: var(--space-6) var(--space-6) var(--space-8);
+    gap: var(--space-6);
+  }
+}
+
+/* -------------------------------------------------------------------- */
+/* 2. QUIOSQUE — CABEÇALHO E SENHA CHAMADA                               */
+/* -------------------------------------------------------------------- */
+.kiosk-header {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.kiosk-header h1 {
+  font-size: var(--fs-xl);
+  color: var(--color-brand-dark);
+}
+
+.kiosk-header p {
+  max-width: 40ch;
+  margin-inline: auto;
+  color: var(--color-ink-muted);
+  font-size: var(--fs-md);
+}
+
+.last-called {
+  text-align: center;
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.last-called h2 {
+  font-size: var(--fs-sm);
+  text-transform: none;
+  color: var(--color-ink-muted);
+  font-family: var(--font-body);
+  font-weight: 600;
+}
+
+.last-called .ticket-code {
+  font-family: var(--font-display);
+  font-size: var(--fs-2xl);
+  color: var(--color-brand);
+}
+
+/* -------------------------------------------------------------------- */
+/* 3. QUIOSQUE — FORMULÁRIO DE EMISSÃO                                   */
+/* -------------------------------------------------------------------- */
+.kiosk-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.kiosk-form input[type="text"] {
+  padding: var(--space-4);
+  font-size: var(--fs-lg);
+  text-align: center;
+}
+
+.kiosk-actions {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+}
+
+.kiosk-actions .btn {
+  padding: var(--space-5);
+  font-size: var(--fs-md);
+}
+
+@media (min-width: 600px) {
+  .kiosk-actions {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.kiosk-footer {
+  text-align: center;
+  align-items: center;
+  color: var(--color-ink-muted);
+  font-size: var(--fs-sm);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+/* -------------------------------------------------------------------- */
+/* 4. TV — CABEÇALHO COM RELÓGIO                                         */
+/* -------------------------------------------------------------------- */
+.tv-header {
+  background: var(--color-brand-dark);
+  color: #ffffff;
+  padding: var(--space-5) var(--space-4);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.tv-header h1 {
+  color: #ffffff;
+  font-size: var(--fs-lg);
+}
+
+.tv-header .brand p {
+  color: rgba(255, 255, 255, 0.75);
+  margin: 0;
+}
+
+.tv-clock {
+  text-align: right;
+}
+
+.tv-clock p:first-child {
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  font-variant-numeric: tabular-nums;
+}
+
+.tv-clock p:last-child {
+  color: rgba(255, 255, 255, 0.75);
+  font-size: var(--fs-sm);
+}
+
+@media (min-width: 1024px) {
+  .tv-header {
+    padding: var(--space-6) var(--space-7);
+  }
+}
+
+/* -------------------------------------------------------------------- */
+/* 5. TV — PAINEL "CHAMANDO AGORA"                                       */
+/* -------------------------------------------------------------------- */
+.tv-now-serving {
+  text-align: center;
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6) var(--space-4);
+  margin: var(--space-5) var(--space-4);
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.tv-now-serving h2 {
+  font-family: var(--font-body);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--color-ink-muted);
+}
+
+.tv-now-serving .ticket-code {
+  font-family: var(--font-display);
+  font-size: var(--fs-2xl);
+  color: var(--color-brand);
+}
+
+.tv-now-serving .counter {
+  font-size: var(--fs-md);
+  color: var(--color-ink-muted);
+}
+
+.tv-now-serving .next-up strong {
+  color: var(--color-brand-dark);
+}
+
+@media (min-width: 1024px) {
+  .tv-now-serving {
+    margin: var(--space-6) var(--space-7);
+    padding: var(--space-7);
+  }
+}
+
+/* -------------------------------------------------------------------- */
+/* 6. TV — GRADE INFERIOR (FILA, TEMPO MÉDIO, AVISOS)                    */
+/* -------------------------------------------------------------------- */
+.tv-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-areas:
+    "queue"
+    "stats"
+    "alerts";
+  gap: var(--space-4);
+  padding: 0 var(--space-4) var(--space-6);
+}
+
+.tv-panel {
+  background: var(--color-surface);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+  box-shadow: var(--shadow-sm);
+}
+
+.tv-panel--queue { grid-area: queue; }
+.tv-panel--stats { grid-area: stats; text-align: center; }
+.tv-panel--alerts { grid-area: alerts; }
+
+.tv-panel h3 {
+  font-size: var(--fs-sm);
+  color: var(--color-ink-muted);
+  margin-bottom: var(--space-3);
+}
+
+.queue-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.queue-chips li {
+  background: var(--color-brand-tint);
+  color: var(--color-brand-dark);
+  padding: var(--space-2) var(--space-4);
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--fs-sm);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.tv-panel--queue .queue-total {
+  margin-top: var(--space-3);
+  color: var(--color-ink-muted);
+  font-size: var(--fs-sm);
+}
+
+.tv-panel--stats .stat-value {
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  color: var(--color-brand-dark);
+}
+
+.tv-now-serving .counter,
+.tv-panel--stats .stat-value {
+  display: block;
+  width: 100%;
+  text-align: center;
+}
+
+.tv-panel--stats .stat-label {
+  color: var(--color-ink-muted);
+  font-size: var(--fs-sm);
+}
+
+.tv-panel--alerts p {
+  padding: var(--space-2) 0 var(--space-2) var(--space-3);
+  border-left: 3px solid var(--color-preferencial);
+  font-size: var(--fs-sm);
+  margin-bottom: var(--space-2);
+}
+
+.tv-panel--alerts p:last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 600px) {
+  .tv-grid {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-areas:
+      "queue queue"
+      "stats alerts";
+    padding: 0 var(--space-6) var(--space-7);
+  }
+
+  .queue-chips {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+@media (min-width: 601px) and (max-width: 1024px) {
+  .tv-grid {
+    grid-template-columns: 1.6fr 1fr 1fr;
+    grid-template-areas: "queue stats alerts";
+    padding: 0 var(--space-7) var(--space-8);
+  }
+}
+
+/* =========================================================================
+   ADMIN.CSS
+   Sistema de Fila — QueueSmart
+   Usado por: painel-atendente.html e relatorios.html
+   (mesma linguagem visual: as duas telas são usadas pelo mesmo público —
+   o atendente — e precisam ser reconhecidas como parte do mesmo sistema)
+
+   Breakpoints usados neste arquivo:
+   - até 599px    → base (smartphone)
+   - min 600px    → tablet
+   - min 1024px   → desktop
+
+   Índice:
+   0. Página (theme-admin)
+   1. Cabeçalho administrativo
+   2. Estrutura de página / main
+   3. Relatórios — barra de filtros
+   4. Relatórios — grade de indicadores (stat-grid)
+   5. Relatórios — seções do relatório
+   6. Painel do atendente — regra de prioridade
+   7. Painel do atendente — barra de ações
+   8. Painel do atendente — fila (tabela + resumo em grid,
+      com a tabela virando cards abaixo de 600px)
+   9. Relatórios — filtros, tabela diária e impressão (Etapa 05)
+   10. Relatórios — gráfico de senhas por dia (Etapa 05)
+   ========================================================================= */
+
+/* -------------------------------------------------------------------- */
+/* 0. PÁGINA (THEME-ADMIN)                                               */
+/* -------------------------------------------------------------------- */
+/* Garante que o fundo (var(--color-bg)) cubra a tela inteira mesmo
+   quando o conteúdo é mais baixo que a viewport, e mantém o rodapé
+   colado na base da tela nesse caso (sticky footer). */
+
+
+/* -------------------------------------------------------------------- */
+/* 2. ESTRUTURA DE PÁGINA / MAIN                                         */
+/* -------------------------------------------------------------------- */
+.admin-main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  padding-block: var(--space-6);
+}
+
+.admin-main > .container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+
+/* -------------------------------------------------------------------- */
+/* 3. RELATÓRIOS — BARRA DE FILTROS                                      */
+/* -------------------------------------------------------------------- */
+.toolbar-form .toolbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+@media (max-width: 599px) {
+  .toolbar-form .toolbar-actions .btn {
+    flex: 1 1 calc(50% - var(--space-3));
+  }
+}
+
+/* -------------------------------------------------------------------- */
+/* 4. RELATÓRIOS — GRADE DE INDICADORES                                  */
+/* -------------------------------------------------------------------- */
+.stat-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+}
+
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-4);
+  background: var(--color-brand-tint);
+  border-radius: var(--radius-sm);
+  border-left: 4px solid var(--color-brand);
+}
+
+.stat-value {
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  color: var(--color-brand-dark);
+}
+
+.stat-label {
+  font-size: var(--fs-xs);
+  color: var(--color-ink-muted);
+  text-transform: none;
+}
+
+@media (min-width: 600px) {
+  .stat-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .stat-grid {
+    grid-template-columns: repeat(6, 1fr);
+  }
+}
+
+/* -------------------------------------------------------------------- */
+/* 5. RELATÓRIOS — SEÇÕES DO RELATÓRIO                                   */
+/* -------------------------------------------------------------------- */
+.report-meta {
+  color: var(--color-ink-muted);
+  margin-top: var(--space-1);
+}
+
+.report > section {
+  margin-top: var(--space-6);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--color-border);
+}
+
+.report > section:first-of-type {
+  margin-top: var(--space-5);
+  padding-top: 0;
+  border-top: none;
+}
+
+.report ul:not(.stat-grid) li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-2) 0;
+  border-bottom: 1px dashed var(--color-border);
+  font-size: var(--fs-sm);
+}
+
+.report ul:not(.stat-grid) li:last-child {
+  border-bottom: none;
+}
+
+.report table th,
+.report table td {
+  padding: var(--space-3) var(--space-4);
+  text-align: left;
+  font-size: var(--fs-sm);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.report table thead th {
+  background: var(--color-brand-tint);
+  color: var(--color-brand-dark);
+  font-family: var(--font-display);
+}
+
+.report table tfoot th {
+  background: var(--color-bg);
+  font-weight: 700;
+}
+
+/* -------------------------------------------------------------------- */
+/* 6. PAINEL DO ATENDENTE — REGRA DE PRIORIDADE                          */
+/* -------------------------------------------------------------------- */
+.rule-banner {
+  border-left: 4px solid var(--color-preferencial);
+  background: var(--color-preferencial-tint);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.rule-banner h2 {
+  font-size: var(--fs-md);
+}
+
+.rule-banner .next-ticket {
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  color: var(--color-brand-dark);
+}
+
+/* -------------------------------------------------------------------- */
+/* 7. PAINEL DO ATENDENTE — BARRA DE AÇÕES                               */
+/* -------------------------------------------------------------------- */
+.action-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+@media (max-width: 599px) {
+  .action-bar .btn {
+    flex: 1 1 100%;
+  }
+}
+
+/* -------------------------------------------------------------------- */
+/* 8. PAINEL DO ATENDENTE — FILA (TABELA + RESUMO)                       */
+/* -------------------------------------------------------------------- */
+.queue-layout {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.queue-summary h3 {
+  margin-bottom: var(--space-3);
+}
+
+.queue-summary ul li {
+  display: flex;
+  justify-content: space-between;
+  padding: var(--space-2) 0;
+  border-bottom: 1px dashed var(--color-border);
+  font-size: var(--fs-sm);
+}
+
+.queue-summary ul li:last-child {
+  border-bottom: none;
+}
+
+.queue-table th,
+.queue-table td {
+  padding: var(--space-3) var(--space-4);
+  text-align: left;
+  font-size: var(--fs-sm);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.queue-table thead th {
+  background: var(--color-brand-tint);
+  color: var(--color-brand-dark);
+  font-family: var(--font-display);
+  white-space: nowrap;
+}
+
+/* Em telas pequenas, uma tabela de 6 colunas fica ilegível mesmo com
+   rolagem horizontal. A partir daqui ela deixa de se comportar como
+   tabela e cada <tr> vira um cartão, com o nome da coluna aparecendo
+   ao lado do valor (via ::before) — sem precisar de nenhuma marcação
+   extra no HTML, nem de JavaScript. */
+@media (max-width: 716px) {
+  .queue-layout .table-wrap {
+    overflow-x: visible;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+  }
+
+  .queue-layout .table-wrap .queue-table {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .queue-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .queue-table,
+  .queue-table tbody,
+  .queue-table tr,
+  .queue-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .queue-table tbody tr {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    padding: var(--space-1) var(--space-4);
+    margin-bottom: var(--space-3);
+  }
+
+  .queue-table tbody tr:last-child {
+    margin-bottom: 0;
+  }
+
+  .queue-table td {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    text-align: right;
+    border-bottom: 1px dashed var(--color-border);
+  }
+
+  .queue-table td:last-child {
+    border-bottom: none;
+  }
+
+  .queue-table td::before {
+    flex-shrink: 0;
+    text-align: left;
+    font-weight: 600;
+    font-size: var(--fs-xs);
+    color: var(--color-ink-muted);
+  }
+
+  .queue-table td:nth-of-type(1)::before { content: "Senha"; }
+  .queue-table td:nth-of-type(2)::before { content: "Cliente"; }
+  .queue-table td:nth-of-type(3)::before { content: "Tipo"; }
+  .queue-table td:nth-of-type(4)::before { content: "Status"; }
+  .queue-table td:nth-of-type(5)::before { content: "Tempo"; }
+  .queue-table td:nth-of-type(6)::before { content: "Ações"; }
+}
+
+@media (min-width: 1024px) {
+  .queue-layout {
+    grid-template-columns: 2.2fr 1fr;
+  }
+}
+
+/* -------------------------------------------------------------------- */
+/* 9. RELATÓRIOS — FILTROS, TABELA DIÁRIA E IMPRESSÃO (Etapa 05)         */
+/* -------------------------------------------------------------------- */
+.toolbar-fields {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.toolbar-fields label {
+  margin-bottom: var(--space-1);
+}
+
+@media (min-width: 600px) {
+  .toolbar-fields {
+    grid-template-columns: repeat(2, minmax(0, 220px));
+  }
+}
+
+.toolbar-extra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-5);
+  margin-top: var(--space-4);
+  padding-top: var(--space-4);
+  border-top: 1px dashed var(--color-border);
+}
+
+.toolbar-extra .check {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  font-weight: 500;
+}
+
+.toolbar + .feedback,
+.report-feedback {
+  margin-top: calc(-1 * var(--space-3));
+}
+
+.report-table {
+  min-width: 760px;
+}
+
+.report .table-wrap {
+  margin-top: var(--space-4);
+}
+
+.report-table tbody td,
+.report-table tfoot th {
+  white-space: nowrap;
+}
+
+@media print {
+  .site-header,
+  .site-footer,
+  .toolbar,
+  .feedback {
+    display: none !important;
+  }
+
+  .card {
+    border: none;
+    box-shadow: none;
+  }
+}
+
+/* -------------------------------------------------------------------- */
+/* 10. RELATÓRIOS — GRÁFICO DE SENHAS POR DIA (Etapa 05)                 */
+/*     Cores validadas (CVD/contraste) — laranja segue o "preferencial"  */
+/*     dos badges; verde-água = normal; azul = total.                    */
+/* -------------------------------------------------------------------- */
+.chart-block {
+  --series-normal: #1baf7a;
+  --series-preferencial: #eb6834;
+  --series-total: #2a78d6;
+  --chart-grid: #e1e0d9;
+}
+
+.chart-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-5);
+  margin-top: var(--space-4);
+}
+
+.segmented {
+  display: inline-flex;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.segmented label {
+  position: relative;
+  margin: 0;
+  cursor: pointer;
+}
+
+.segmented input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.segmented span {
+  display: block;
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--color-ink-muted);
+  background: var(--color-surface);
+}
+
+.segmented label + label span {
+  border-left: 1px solid var(--color-border);
+}
+
+.segmented input:checked + span {
+  background: var(--color-brand);
+  color: #ffffff;
+}
+
+.segmented input:focus-visible + span {
+  outline: 3px solid var(--color-focus);
+  outline-offset: -3px;
+}
+
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  font-size: var(--fs-sm);
+}
+
+.chart-legend__item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.chart-key {
+  display: inline-block;
+  width: 18px;
+  height: 0;
+  border-top: 3px solid currentColor;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.chart {
+  position: relative;
+  margin: var(--space-4) 0 var(--space-2);
+  transition: opacity 0.15s ease;
+}
+
+/* recarregando: mantém o quadro anterior, só esmaecido */
+.report[aria-busy="true"] .chart {
+  opacity: 0.55;
+}
+
+.chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  border-radius: var(--radius-sm);
+}
+
+.chart svg:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 4px;
+}
+
+.chart__grid {
+  stroke: var(--chart-grid);
+  stroke-width: 1;
+}
+
+.chart__tick {
+  font-family: var(--font-body);
+  font-size: 12px;
+  fill: var(--color-ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.chart__line {
+  fill: none;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.chart__dot {
+  stroke: var(--color-surface);
+  stroke-width: 2;
+}
+
+.chart__cross {
+  stroke: var(--color-ink-muted);
+  stroke-width: 1;
+}
+
+.chart__overlay {
+  fill: transparent;
+  cursor: crosshair;
+}
+
+.chart__tooltip {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  min-width: 170px;
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-md);
+  font-size: var(--fs-xs);
+}
+
+.chart__tooltip[hidden] {
+  display: none;
+}
+
+.chart__tip-title {
+  margin-bottom: var(--space-1);
+  color: var(--color-ink-muted);
+  font-weight: 600;
+}
+
+.chart__tip-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 2px 0;
+}
+
+.chart__tip-row strong {
+  min-width: 2.5ch;
+  font-size: var(--fs-sm);
+  color: var(--color-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.chart__tip-name {
+  color: var(--color-ink-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chart {
+    transition: none;
+  }
+}
+
+/* ajustes do port para React */
+.toolbar-fields label { display: block; font-weight: 600; font-size: 0.9375rem; }
+.queue-summary li { gap: var(--space-4); }
+.queue-summary li strong { white-space: nowrap; }
+.report .card, .report ul { margin-top: 0; }
+.stat-grid { padding: 0; }
+.tv-panel h3 { font-family: var(--font-body); }
+@media (min-width: 1025px) {
+  .tv-grid { grid-template-columns: 1.6fr 1fr 1fr; grid-template-areas: "queue stats alerts"; padding: 0 var(--space-7) var(--space-8); align-items: start; }
+}
+@media (min-width: 1024px) {
+  .queue-layout { display: grid; grid-template-columns: 2.2fr 1fr; }
+}

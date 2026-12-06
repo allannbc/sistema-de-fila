@@ -6,7 +6,14 @@ DEBUG = os.environ.get("DJANGO_DEBUG", "1") == "1"
 ALLOWED_HOSTS = ["*"] if DEBUG else os.environ.get("DJANGO_ALLOWED_HOSTS", "localhost").split(",")
 
 INSTALLED_APPS = ["fila"]
-MIDDLEWARE = []  # sem CSRF/sessão: a API é stateless e só fala JSON
+MIDDLEWARE = ["fila.cors.CorsMiddleware"]  # sem CSRF/sessão: a API é stateless e só fala JSON
+
+# Origens de front-end autorizadas a chamar a API (separadas por vírgula).
+CORS_ALLOWED_ORIGINS = [
+    o.strip() for o in os.environ.get(
+        "CORS_ALLOWED_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173"
+    ).split(",") if o.strip()
+]
 
 ROOT_URLCONF = "config.urls"
 WSGI_APPLICATION = "config.wsgi.application"

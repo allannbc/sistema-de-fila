@@ -81,6 +81,25 @@ def chamar_proxima():
     return senha
 
 
+def painel(limite_fila=10, limite_chamadas=5):
+    """Foto da fila para a TV e o painel do atendente (uma única consulta para a tela toda)."""
+    agora = timezone.now()
+    pendentes = fila_ordenada()
+    chamadas = repo.ultimas_atendidas(limite_chamadas)
+    esperas = [max(0, int((agora - s.criada_em).total_seconds() * 1000)) for s in pendentes]
+    return {
+        "atual": chamadas[0] if chamadas else None,
+        "proxima": pendentes[0] if pendentes else None,
+        "fila": pendentes[:limite_fila],
+        "total": len(pendentes),
+        "preferenciais": sum(1 for s in pendentes if s.tipo == "P"),
+        "normais": sum(1 for s in pendentes if s.tipo == "A"),
+        "ultimas_chamadas": chamadas,
+        "espera_media_ms": sum(esperas) // len(esperas) if esperas else None,
+        "atualizado_em": timezone.localtime(agora).isoformat(),
+    }
+
+
 # ---------------------------------------------------------------- relatório
 
 def _media(total, qtd):
